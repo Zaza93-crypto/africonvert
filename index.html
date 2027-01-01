@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c50">
+  <meta name="description" content="AfriConvert — African currency conversion and stock investment calculations.">
+  <title>AfriConvert | African markets, connected</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AfriConvert home">
+        <span class="brand-mark">A</span>
+        <span><b>AfriConvert</b><small>AFRICAN MARKETS, CONNECTED</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="currency"><span>⇄</span> Currency converter</button>
+        <button class="nav-link" data-view="stocks"><span>▥</span> Stocks & ETFs</button>
+        <button class="nav-link" data-view="calculator"><span>▦</span> Investment calculator</button>
+        <button class="nav-link" data-view="history"><span>◷</span> History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Currency feed</b><small id="sidebar-feed-status">Checking connection…</small></div></div>
+        <p>Market data is informational and may be delayed. Always confirm prices with your broker.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">AFRICA • FINANCE • INVESTING</span><h1 id="page-title">Overview</h1></div>
+        <div class="top-actions"><span class="date-chip" id="today-label"></span><span class="avatar">AC</span></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div><span class="hero-kicker">YOUR AFRICAN MARKET DESK</span><h2>Move money.<br><em>Understand markets.</em></h2><p>Convert currencies and estimate what your investment can buy across African exchanges.</p>
+            <div class="hero-actions"><button class="btn btn-light" data-go="currency">Convert currency <span>→</span></button><button class="btn btn-outline" data-go="stocks">Explore stocks</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">◎</div><span class="float-tag tag-one">ZMW ↔ ZAR</span><span class="float-tag tag-two">NGX • JSE • LuSE</span><span class="float-tag tag-three">KES ↔ USD</span></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Market workspace</h2></div><span class="muted small" id="last-refresh">Rates not loaded yet</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon teal">⇄</div><span>Currency pairs</span><strong>40+</strong><small>Major African & global currencies</small></article>
+          <article class="stat-card"><div class="stat-icon blue">▥</div><span>Exchange markets</span><strong>7</strong><small>Regional market directory</small></article>
+          <article class="stat-card"><div class="stat-icon gold">◷</div><span>Rate feed</span><strong id="feed-state">Loading</strong><small id="feed-detail">Checking public FX source</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel quick-panel"><div class="panel-head"><div><span class="eyebrow">QUICK TOOL</span><h3>Currency converter</h3></div><span class="pill live-pill">FX rates</span></div>
+            <div class="quick-convert">
+              <label>Amount <input id="quick-amount" type="number" min="0" step="any" value="100"></label>
+              <div class="pair-row"><label>From<select id="quick-from"></select></label><button class="swap-btn" id="quick-swap" aria-label="Swap currencies">⇄</button><label>To<select id="quick-to"></select></label></div>
+              <div class="quick-result"><small>Converted amount</small><strong id="quick-result">—</strong><span id="quick-rate" class="muted small">Waiting for rates</span></div>
+              <button class="btn btn-primary full" data-go="currency">Open full converter →</button>
+            </div>
+          </article>
+          <article class="panel markets-panel"><div class="panel-head"><div><span class="eyebrow">REGIONAL COVERAGE</span><h3>African exchanges</h3></div><span class="pill">Directory</span></div><div class="market-list" id="market-list"></div></article>
+        </div>
+        <div class="notice"><b>Data transparency:</b> currency rates are sourced from a public reference-rate service and are not guaranteed executable bank rates. Live exchange-traded prices are not connected in this starter release.</div>
+      </section>
+
+      <section class="view" id="view-currency">
+        <div class="page-intro"><div><span class="eyebrow">FOREIGN EXCHANGE</span><h2>Currency converter</h2><p>Convert between African currencies and major global currencies using the latest available reference rates.</p></div><span class="pill" id="currency-feed-pill">Connecting…</span></div>
+        <div class="converter-layout">
+          <article class="panel converter-card">
+            <div class="converter-top"><div><span class="eyebrow">CONVERSION</span><h3>Exchange calculator</h3></div><button class="text-btn" id="refresh-rates">↻ Refresh rates</button></div>
+            <label class="field-label">You send</label><div class="currency-input"><input id="from-amount" type="number" min="0" step="any" value="100"><select id="from-currency"></select></div>
+            <div class="swap-line"><span></span><button class="swap-btn large" id="swap-currencies" aria-label="Swap currencies">⇅</button><span></span></div>
+            <label class="field-label">You receive (estimated)</label><div class="currency-input output"><output id="to-amount">—</output><select id="to-currency"></select></div>
+            <div class="rate-summary"><span id="rate-summary">Loading reference rate…</span><span id="rate-date"></span></div>
+            <button class="btn btn-primary full" id="save-conversion">Save conversion</button>
+            <p class="fine-print">Reference rates only. Banks, mobile-money providers and brokers may apply different rates and fees.</p>
+          </article>
+          <aside class="panel info-panel"><span class="eyebrow">SUPPORTED CURRENCIES</span><h3>Africa first</h3><div class="currency-tags" id="currency-tags"></div><div class="divider"></div><h4>How rates work</h4><p>AfriConvert requests reference rates from the public ExchangeRate-API open endpoint. The provider publishes a last-update timestamp; rates may update daily rather than tick continuously.</p><a href="https://www.exchangerate-api.com/docs/free" target="_blank" rel="noopener">Provider information ↗</a></aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-stocks">
+        <div class="page-intro"><div><span class="eyebrow">AFRICAN CAPITAL MARKETS</span><h2>Stocks & ETFs</h2><p>Browse exchange coverage and calculate the cost of shares using a quote you have verified with your broker.</p></div><span class="pill warning-pill">Live stock feed not connected</span></div>
+        <div class="market-cards" id="exchange-cards"></div>
+        <article class="panel stock-entry">
+          <div class="panel-head"><div><span class="eyebrow">QUOTE WORKSPACE</span><h3>Enter a verified market quote</h3></div><span class="pill warning-pill">Manual quote</span></div>
+          <div class="form-grid">
+            <label>Exchange<select id="stock-exchange"></select></label>
+            <label>Share / ETF name<input id="stock-name" placeholder="e.g. 10X South African Property Income ETF"></label>
+            <label>Symbol<input id="stock-symbol" placeholder="e.g. CSPROP"></label>
+            <label>Quote currency<select id="stock-currency"></select></label>
+            <label>Price per share<input id="stock-price" type="number" min="0" step="any" placeholder="Enter current quote"></label>
+            <label>Quote date/time<input id="stock-quote-time" type="datetime-local"></label>
+          </div>
+          <button class="btn btn-primary" id="use-stock-quote">Use quote in calculator →</button>
+          <p class="fine-print">No prices are fabricated or scraped. Paste a quote from your exchange, broker or licensed data provider. This app does not place trades.</p>
+        </article>
+      </section>
+
+      <section class="view" id="view-calculator">
+        <div class="page-intro"><div><span class="eyebrow">INVESTMENT PLANNING</span><h2>Investment calculator</h2><p>Estimate share quantity, transaction costs, remaining cash and potential dividend income.</p></div><span class="pill">Planning tool</span></div>
+        <div class="calculator-layout">
+          <article class="panel calc-form">
+            <div class="panel-head"><div><span class="eyebrow">YOUR INVESTMENT</span><h3>Purchase assumptions</h3></div></div>
+            <div class="form-grid">
+              <label>Investment amount<input id="investment-amount" type="number" min="0" step="any" value="100"></label>
+              <label>Investment currency<select id="investment-currency"></select></label>
+              <label>Share price<input id="calc-share-price" type="number" min="0" step="any" value="16.62"></label>
+              <label>Share price currency<select id="calc-price-currency"></select></label>
+              <label>Brokerage & other fees (%)<input id="fee-percent" type="number" min="0" step="any" value="1"></label>
+              <label>Expected annual dividend yield (%)<input id="dividend-yield" type="number" min="0" step="any" value="5"></label>
+              <label>Estimated dividend withholding tax (%)<input id="withholding-tax" type="number" min="0" max="100" step="any" value="0"></label>
+            </div>
+            <button class="btn btn-primary full" id="calculate-investment">Calculate investment</button>
+          </article>
+          <article class="panel results-panel"><span class="eyebrow">ESTIMATED RESULTS</span><h3>What your money could buy</h3><div class="result-hero"><small>Affordable whole shares</small><strong id="share-count">—</strong><span id="share-count-note">Enter your assumptions</span></div>
+            <div class="result-rows"><div><span>Investment value</span><b id="result-investment">—</b></div><div><span>Estimated fees</span><b id="result-fees">—</b></div><div><span>Cost of shares</span><b id="result-cost">—</b></div><div><span>Cash remaining</span><b id="result-remaining">—</b></div><div><span>Annual gross dividends</span><b id="result-gross-dividend">—</b></div><div><span>Annual net dividends</span><b id="result-net-dividend">—</b></div></div>
+            <p class="fine-print" id="calc-warning">Results are estimates, not a trade quote. Actual fees, taxes, minimum order sizes and fractional-share rules vary by broker and market.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-intro"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Saved history</h2><p>Conversions and quote calculations saved on this device.</p></div><button class="text-btn danger" id="clear-history">Clear history</button></div>
+        <article class="panel"><div id="history-list" class="history-list"><div class="empty-state">No saved activity yet. Save a currency conversion to see it here.</div></div></article>
+      </section>
+
+      <footer class="footer"><span>© <span id="year"></span> AfriConvert</span><span>Built for African market explorers</span><a href="https://github.com" target="_blank" rel="noopener">GitHub Pages ready ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
